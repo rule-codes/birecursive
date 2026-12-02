@@ -6,7 +6,7 @@ let package = Package(
     name: "birecursive",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Birecursive Macro", targets: ["Birecursive Macro"])
+        .library(name: "Birecursive", targets: ["Birecursive"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
@@ -16,34 +16,27 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Birecursive Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax")
-            ]
-        ),
         .macro(
-            name: "Birecursive Macro Plugin",
+            name: "Birecursive Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .target(name: "Birecursive Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .target(
-            name: "Birecursive Macro",
+            name: "Birecursive",
             dependencies: [
-                .product(name: "Corecursive Macro", package: "corecursive"),
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Corecursive", package: "corecursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
-                .target(name: "Birecursive Macro Plugin"),
+                .target(name: "Birecursive Macro"),
             ]
         ),
         .testTarget(
-            name: "Birecursive Macro Tests",
-            dependencies: [.target(name: "Birecursive Macro")]
+            name: "Birecursive Tests",
+            dependencies: [.target(name: "Birecursive")]
         ),
     ],
     swiftLanguageModes: [.v6]

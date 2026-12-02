@@ -1,4 +1,4 @@
-import Birecursive_Macro
+import Birecursive
 import Testing
 
 @Birecursive
@@ -27,7 +27,7 @@ func `birecursive project and embed are inverse`() {
 @Birecursive
 private enum Qualified {
     @Functor_Base_Macro.FunctorBase
-    @Recursive_Macro.Recursive
+    @Recursive.Recursive
     indirect enum Natural {
         case zero
         case successor(Natural)

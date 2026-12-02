@@ -1,4 +1,3 @@
-import Birecursive_Macro_Core
 import SwiftSyntax
 import SwiftSyntaxMacros
 import Type_Algebra_Syntax

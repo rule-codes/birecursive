@@ -1,4 +1,4 @@
-import Birecursive_Macro
+import Birecursive
 import Testing
 
 @Birecursive
