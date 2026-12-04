@@ -27,7 +27,7 @@ extension `Boundary Tests` {
         @Test
         func `a deep value keeps its outer layer through project and embed`() {
             let deep = (0..<100).reduce(Nested.Count.zero) { value, _ in .successor(value) }
-            guard case .successor(.successor(_)) = Nested.Count.embed(deep.project()) else {
+            guard case .successor(.successor) = Nested.Count.embed(deep.project()) else {
                 Issue.record("Expected the outer layers back")
                 return
             }
