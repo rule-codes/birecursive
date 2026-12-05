@@ -1,6 +1,6 @@
 import SwiftSyntax
 import SwiftSyntaxMacros
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public struct Macro: MemberAttributeMacro {}
 
@@ -11,7 +11,7 @@ extension Macro {
         providingAttributesFor member: some DeclSyntaxProtocol,
         in context: some MacroExpansionContext
     ) throws -> [AttributeSyntax] {
-        try Type.Syntax.Recursion.validateNamespace(declaration)
+        try Algebra.Shape.Syntax.Recursion.validate(namespace: declaration)
         if declaration.memberBlock.members.contains(where: { $0.decl.is(EnumCaseDeclSyntax.self) }) {
             throw MacroExpansionErrorMessage(
                 "@Birecursive attaches prerequisites to nested enums; apply it to their namespace, not to the recursive enum itself."

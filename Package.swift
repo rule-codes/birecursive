@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "Birecursive", targets: ["Birecursive"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/functor", branch: "main"),
         .package(url: "https://github.com/rule-codes/corecursive", branch: "main"),
         .package(url: "https://github.com/rule-codes/recursive", branch: "main"),
@@ -19,7 +19,7 @@ let package = Package(
         .macro(
             name: "Birecursive Macro",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
