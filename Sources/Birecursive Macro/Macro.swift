@@ -10,8 +10,10 @@ extension Macro {
         attachedTo declaration: some DeclGroupSyntax,
         providingAttributesFor member: some DeclSyntaxProtocol,
         in context: some MacroExpansionContext
-    ) throws -> [AttributeSyntax] {
-        try Algebra.Shape.Syntax.Recursion.validate(namespace: declaration)
+    ) throws(MacroExpansionErrorMessage) -> [AttributeSyntax] {
+        do { try Algebra.Shape.Syntax.Recursion.validate(namespace: declaration) } catch {
+            throw MacroExpansionErrorMessage(String(describing: error))
+        }
         if declaration.memberBlock.members.contains(where: { $0.decl.is(EnumCaseDeclSyntax.self) }) {
             throw MacroExpansionErrorMessage(
                 "@Birecursive attaches prerequisites to nested enums; apply it to their namespace, not to the recursive enum itself."
