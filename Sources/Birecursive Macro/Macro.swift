@@ -1,6 +1,6 @@
+import Algebra_Shape_Macro_Support
 import SwiftSyntax
 import SwiftSyntaxMacros
-import Algebra_Shape_Macro_Support
 
 public struct Macro: MemberAttributeMacro {}
 
