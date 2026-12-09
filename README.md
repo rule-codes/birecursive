@@ -1,6 +1,6 @@
 # birecursive
 
-Use this package when a recursive enum should be both folded and unfolded, that is, both `@Recursive` and `@Corecursive` over its `@FunctorBase`. Start from the `@Birecursive` macro: put it on the namespace that holds the recursive enums, and it adds all three prerequisites to each nested enum. When only one direction is needed, use `@Recursive` from swift-recursive or `@Corecursive` from swift-corecursive directly.
+Use this package when a recursive enum should be both folded and unfolded, that is, both `@Recursive` and `@Corecursive` over its `@FunctorBase`. Start from the `@Birecursive` macro: put it on the namespace that holds the recursive enums, and it adds all three prerequisites to each nested enum. When only one direction is needed, use `@Recursive` from recursive or `@Corecursive` from corecursive directly.
 
 ## Laws
 
