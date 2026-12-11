@@ -22,8 +22,6 @@ func `birecursive project and embed are inverse`() {
     }
 }
 
-// A module-qualified prerequisite counts as present: were it added a second
-// time, the duplicate `@FunctorBase` expansion would fail to compile.
 @Birecursive
 private enum Qualified {
     @Functor_Base_Macro.FunctorBase

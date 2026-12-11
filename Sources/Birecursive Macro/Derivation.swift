@@ -3,9 +3,6 @@ public import SwiftSyntax
 public enum Derivation {}
 
 extension Derivation {
-    /// The prerequisite attributes not yet written on the enum, matched on the
-    /// attribute's last name component so `@Functor_Base_Macro.FunctorBase`
-    /// counts as `@FunctorBase`.
     public static func attributes(existing: AttributeListSyntax) -> [AttributeSyntax] {
         let present = Set(existing.compactMap { $0.as(AttributeSyntax.self).map(name) })
         return ["FunctorBase", "Recursive", "Corecursive"].filter { !present.contains($0) }.map {
