@@ -19,7 +19,7 @@ let package = Package(
         .macro(
             name: "Birecursive Macro",
             dependencies: [
-                .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "Algebra Shape Syntax", package: "algebra"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
