@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Birecursive Macro/Macro.swift expansion unseen",
+    "digest": "3a29e4ef8d118838",
+    "claim": "safe",
+    "reason": "MacroExpansionErrorMessage(_:) stores the String it is given and tests nothing. The text handed over is the description of the error that the do on the line before caught; String(describing:) takes every value.",
+    "writer": 10060
+  },
+  {
+    "place": "Sources/Birecursive Macro/Macro.swift expansion unseen",
+    "digest": "9a32b339fd4d8cd0",
+    "claim": "safe",
+    "reason": "MacroExpansionErrorMessage(_:) stores the String it is given and tests nothing. The text handed over is the constant written at this place.",
+    "writer": 10060
+  }
+]
